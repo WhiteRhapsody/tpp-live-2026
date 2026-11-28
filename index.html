@@ -139,6 +139,7 @@ footer { margin-top: 28px; color: var(--muted); font-size: .78rem; text-align: c
 (function(){var el=document.getElementById('cdt');function nxt(){var n=new Date(),t=new Date(n);t.setSeconds(0,0);t.setMinutes(Math.floor(n.getMinutes()/5)*5+5);t=new Date(t.getTime()+150000);if(t-n>450000)t=new Date(t.getTime()-300000);return t}
 var T=nxt();setInterval(function(){var d=Math.max(0,Math.round((T-new Date())/1000));el.textContent=String(Math.floor(d/60)).padStart(2,'0')+':'+String(d%60).padStart(2,'0');if(d<=0){location.reload()}},1000);
 setTimeout(function(){location.reload()},60000);})();
+(function(){try{var B='https://abacus.jasoncameron.dev/hit/tpplive2026wr/';if(!localStorage.getItem('tppv')){localStorage.setItem('tppv','1');fetch(B+'visitors')}if(!sessionStorage.getItem('tpps')){sessionStorage.setItem('tpps','1');fetch(B+'sessions')}}catch(e){}})();
 </script>
 <div class="wrap">
   <header class="hero">
