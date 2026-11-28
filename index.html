@@ -126,19 +126,29 @@ html { background:#0c3b3b; scroll-behavior:smooth; }
 .tpp-sec-anchor,.city-card,.mayor-card,.town-card,details[id^="sec-"]{scroll-margin-top:88px}
 .tpp-sec-anchor{display:block;height:0;overflow:hidden}
 body{
-  background-color:#e8f6f5 !important;
+  background-color:#e4f4f3 !important;
   background-image:
-    radial-gradient(ellipse 90% 50% at 6% -8%, rgba(40,200,200,.38), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(10,90,90,.18), transparent 50%),
-    radial-gradient(ellipse 70% 35% at 80% 100%, rgba(40,200,200,.16), transparent 55%),
-    linear-gradient(180deg,#d5f1f0 0%,#eefaf9 38%,#e6f4f2 100%) !important;
+    radial-gradient(ellipse 80% 48% at 8% -10%, rgba(40,200,200,.28), transparent 58%),
+    radial-gradient(ellipse 55% 36% at 100% 0%, rgba(8,70,70,.12), transparent 52%),
+    radial-gradient(ellipse 70% 40% at 82% 100%, rgba(40,200,200,.12), transparent 55%),
+    linear-gradient(180deg,#d3eeed 0%,#eefaf9 42%,#e4f2f0 100%) !important;
   background-attachment:fixed;
 }
 body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><circle cx='4' cy='4' r='1.2' fill='%2310a3a3' opacity='.35'/></svg>");
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28'><path d='M28 0H0V28' fill='none' stroke='%230f6f6f' stroke-width='0.4' opacity='0.16'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><path d='M-8 16L16 -8M0 56L56 0M40 64L64 40' fill='none' stroke='%2310a3a3' stroke-width='0.5' opacity='0.2'/></svg>");
+  background-size:28px 28px, 56px 56px;
 }
-#tppcd,#tppwatch,#tppchiu,#tppmao,#tppio,.wrap{position:relative;z-index:1}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><path d='M-20 50C40 20 80 80 130 45C160 25 190 55 210 40' fill='none' stroke='%230e6f6f' stroke-width='1' opacity='.15'/><path d='M-20 100C45 70 95 130 150 95C175 78 210 115 230 95' fill='none' stroke='%2314a8a8' stroke-width='.8' opacity='.13'/><path d='M-20 145C50 120 110 170 180 140' fill='none' stroke='%230f6f6f' stroke-width='.7' opacity='.1'/></svg>"),
+    radial-gradient(ellipse 46% 32% at 18% 28%, rgba(40,200,200,.07), transparent 70%);
+  background-size:180px 180px, auto;
+}
+#tppcd,#tppwatch,#tppchiu,#tppmao,#tppio,#tppmapwrap,.wrap{position:relative;z-index:1}
 .wrap{max-width:1160px !important}
 .hero{box-shadow:0 14px 36px rgba(10,46,46,.22) !important}
 .card{box-shadow:0 8px 28px rgba(14,74,74,.10) !important;background:rgba(255,255,255,.92) !important}
@@ -241,10 +251,13 @@ body::before{
 .tpp-stamp{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin:0 .18em;line-height:0;filter:drop-shadow(0 1px 0 rgba(196,30,58,.25))}
 .tpp-stamp svg{display:block}
 
-#tppmapwrap{max-width:1160px;margin:16px auto 0;padding:18px 20px 16px;font-family:system-ui,'Noto Sans TC','PingFang TC',sans-serif;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(245,252,252,.94));border-radius:20px;box-shadow:0 10px 32px rgba(15,111,111,.14);border:1px solid rgba(40,200,200,.25);border-top:6px solid #28C8C8;color:#1f2d2d}
+#tppmapwrap{max-width:1160px;margin:16px auto 0;padding:22px 20px 16px;font-family:system-ui,'Noto Sans TC','PingFang TC',sans-serif;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(245,252,252,.95));border-radius:20px;box-shadow:0 10px 32px rgba(15,111,111,.14);border:1px solid rgba(40,200,200,.28);color:#1f2d2d;overflow:hidden}
+#tppmapwrap::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#0A5555 0%,#28C8C8 42%,#9cf0f0 70%,#0F6F6F 100%)}
+#tppmapwrap::after{content:"";position:absolute;left:20px;right:20px;top:7px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7) 18%,rgba(40,200,200,.55) 50%,rgba(255,255,255,.45) 82%,transparent)}
 #tppmapwrap .map-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px 22px;align-items:start;padding-right:270px;box-sizing:border-box}
 #tppmapwrap .map-kicker{margin:0 0 2px;font-size:11px;font-weight:800;letter-spacing:.22em;color:#14A8A8}
-#tppmapwrap h2{margin:0 0 8px;font-size:clamp(26px,3.1vw,36px);line-height:1.15;color:#062e2e;font-weight:900;letter-spacing:-.03em;padding-right:0}
+#tppmapwrap h2{margin:0 0 10px;font-size:clamp(26px,3.1vw,36px);line-height:1.15;color:#062e2e;font-weight:900;letter-spacing:-.03em;padding-right:0}
+#tppmapwrap h2::after{content:"";display:block;width:64px;height:2px;margin-top:10px;border-radius:1px;background:linear-gradient(90deg,#0F6F6F,#28C8C8 70%,transparent)}
 #tppmapwrap h2 .y{color:#0F6F6F;font-weight:900;margin-right:.12em}
 #tppmapwrap h2 .soft{display:inline-block;margin-left:.28em;color:#159c9c;font-weight:700;font-size:.72em;letter-spacing:.02em;vertical-align:middle}
 #tppmapwrap .map-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
